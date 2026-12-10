@@ -4,6 +4,10 @@ Demo de la charla **«Local-First y CRDTs: aplicaciones que no se detienen cuand
 
 Es el inventario de una bodega con dos cajas que **venden sin conexión** y, al reconectar, **juntan sus ventas sin perder ninguna**. Está hecha con [Yjs](https://yjs.dev), un CRDT. Hay tres productos: 10 harinas, 6 cafés y 1 pan de jamón.
 
+![Dos cajas venden sin conexión y, al reconectar, juntan sus ventas: quedan 5 harinas y el pan de jamón en −1](video/bodega-local-first.gif)
+
+[Ver el video en 1080p (MP4)](video/bodega-local-first.mp4)
+
 ## Pruébala en 2 minutos
 
 Necesitas Node 20 o superior.
@@ -117,6 +121,19 @@ gcloud run deploy bodega-local-first \
 - **Costo:** una instancia con WebSockets abiertos se factura como activa. Bórrala cuando termines: `gcloud run services delete bodega-local-first --region us-east1`.
 
 Para la charla no la desplegamos. La imagen se construye y se prueba en GitHub Actions, pero no la hemos corrido en Cloud Run.
+
+## El video
+
+Sale de la app real, no de una maqueta. [`video/capturar.js`](video/capturar.js) recorre el reto con Playwright y captura cada estado de las dos cajas. Después, [`video/componer.py`](video/componer.py) arma el MP4 y el GIF con Pillow y ffmpeg. Para regenerarlo:
+
+```bash
+npm run build
+node video/capturar.js /tmp/bodega-video
+pip install pillow
+python video/componer.py /tmp/bodega-video <carpeta_con_las_fuentes> video
+```
+
+Necesita ffmpeg y las fuentes Google Sans y Google Sans Code, de [Google Fonts](https://fonts.google.com).
 
 ## Licencia
 
