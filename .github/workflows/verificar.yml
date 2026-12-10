@@ -1,0 +1,42 @@
+name: verificar
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compilar y probar (sin navegador y en Chrome)
+        run: npm run verificar
+        env:
+          NAVEGADOR: chrome
+
+  contenedor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Construir la imagen
+        run: docker build -t bodega-local-first .
+      - name: Arrancar el contenedor y probarlo
+        run: |
+          docker run -d --name bodega -p 8080:8080 -e PORT=8080 bodega-local-first
+          for i in $(seq 1 30); do curl -fsS http://localhost:8080/api/estado && break; sleep 1; done
+          echo
+          curl -fsS http://localhost:8080/ | grep -qi '<!doctype html>'
+          codigo=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8080/api/reiniciar)
+          echo "POST /api/reiniciar -> $codigo (con EPOCA fija debe ser 403)"
+          test "$codigo" = 403
+      - name: Logs del contenedor
+        if: always()
+        run: docker logs bodega || true

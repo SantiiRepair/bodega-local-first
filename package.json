@@ -1,0 +1,33 @@
+{
+  "name": "bodega-local-first",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Demo de la charla Local-First y CRDTs (DevFest GDG Caracas 2026): inventario de una bodega con dos cajas que venden sin conexión y convergen al reconectar.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SantiiRepair/bodega-local-first.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/server.js",
+    "demo": "vite build && node server/server.js",
+    "verificar": "vite build && node test/sync.test.js && node test/demo.e2e.js"
+  },
+  "dependencies": {
+    "lib0": "0.2.120",
+    "ws": "8.23.1",
+    "y-indexeddb": "9.0.12",
+    "y-protocols": "1.0.7",
+    "y-websocket": "3.1.0",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2",
+    "vite": "8.4.1"
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Demo de la charla Local-First y CRDTs (DevFest GDG Caracas): una bodega que sigue vendiendo sin conexión." />
+    <title>Bodega · demo local-first</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="cabecera">
+        <h1 id="caja">Caja</h1>
+        <p class="subtitulo">Bodega · demo local-first</p>
+        <div class="conexion">
+          <span id="estado" data-estado="buscando">Cargando…</span>
+          <button id="conexion" type="button">Desconectar</button>
+        </div>
+      </header>
+
+      <p id="pendientes" data-hay="no">&nbsp;</p>
+
+      <ul id="productos" aria-label="Inventario"></ul>
+
+      <section class="historial" aria-labelledby="titulo-historial">
+        <h2 id="titulo-historial">Historial <span id="total-movimientos"></span></h2>
+        <ol id="historial"></ol>
+      </section>
+
+      <footer class="pie">
+        <p>Stock = inventario inicial + suma de movimientos · Yjs + IndexedDB <span id="presencia"></span></p>
+        <button id="reiniciar" type="button" hidden>Reiniciar demo</button>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

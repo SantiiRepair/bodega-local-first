@@ -1,0 +1,174 @@
+/* Pensado para el proyector: dos ventanas lado a lado tienen que leerse desde el fondo de la sala. */
+
+:root {
+  --fondo: #f8f9fa;
+  --superficie: #ffffff;
+  --texto: #202124;
+  --suave: #5f6368;
+  --borde: #dadce0;
+  --azul: #1a73e8;
+  --naranja: #c5560a;
+  --verde: #137333;
+  --rojo: #c5221f;
+  --morado: #8430ce;
+  --ambar-fondo: #fef0c7;
+  --ambar-texto: #7a4100;
+  --acento: var(--azul);
+
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(16px, 2.4vw, 24px);
+  line-height: 1.35;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+body { margin: 0; }
+body[data-color='azul'] { --acento: var(--azul); }
+body[data-color='naranja'] { --acento: var(--naranja); }
+body[data-color='verde'] { --acento: var(--verde); }
+body[data-color='morado'] { --acento: var(--morado); }
+body[data-color='rojo'] { --acento: var(--rojo); }
+
+.app {
+  max-width: 46rem;
+  margin: 0 auto;
+  background: var(--superficie);
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  padding: 0.45em 0.9em;
+  border: 2px solid transparent;
+}
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+/* --- Cabecera ------------------------------------------------------------------------ */
+
+.cabecera {
+  background: var(--acento);
+  color: #fff;
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: center;
+}
+.cabecera h1 { margin: 0; font-size: 2.2rem; line-height: 1.1; }
+.subtitulo { margin: 0; font-size: 0.85rem; opacity: 0.9; grid-column: 1; }
+.conexion {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+#estado {
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.2em 0.75em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#estado::before { content: '●'; margin-right: 0.35em; }
+#estado[data-estado='en-linea'] { color: var(--verde); }
+#estado[data-estado='sin-conexion'] { color: var(--rojo); }
+#estado[data-estado='buscando'] { color: var(--ambar-texto); }
+
+#conexion { background: transparent; color: #fff; border-color: #fff; }
+#conexion:hover { background: rgb(255 255 255 / 0.15); }
+
+/* --- Cambios pendientes ---------------------------------------------------------------- */
+
+#pendientes {
+  margin: 0;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  color: var(--suave);
+  border-bottom: 1px solid var(--borde);
+}
+#pendientes[data-hay='si'] { background: var(--ambar-fondo); color: var(--ambar-texto); }
+#pendientes[data-hay='si']::before { content: '⏳ '; }
+
+/* --- Inventario ---------------------------------------------------------------------- */
+
+#productos { list-style: none; margin: 0; padding: 0 1.25rem; }
+
+.producto {
+  display: grid;
+  grid-template-columns: 1fr minmax(3ch, auto) auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 0.5rem;
+  margin: 0 -0.5rem;
+  border-bottom: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+.nombre { font-size: 1.15rem; font-weight: 600; }
+.marca { color: #e37400; margin-right: 0.3em; }
+
+.stock {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding: 0.05em 0.25em;
+  border-radius: 0.3em;
+}
+.stock.agotado { color: var(--suave); }
+.stock.negativo { color: #fff; background: var(--rojo); }
+
+.acciones { display: flex; gap: 0.5rem; }
+.vender { background: var(--texto); color: #fff; }
+.vender:hover { background: #3c4043; }
+.reponer { background: #fff; color: var(--texto); border-color: var(--texto); }
+.reponer:hover { background: var(--fondo); }
+
+.destello { animation: destello 1.4s ease-out; }
+@keyframes destello {
+  from { background: #fde293; }
+  to { background: transparent; }
+}
+
+/* --- Historial ----------------------------------------------------------------------- */
+
+.historial { padding: 0.75rem 1.25rem 0; }
+.historial h2 { margin: 0 0 0.25rem; font-size: 0.95rem; color: var(--suave); }
+#total-movimientos { font-weight: 400; }
+#historial { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+#historial li { padding: 0.2rem 0; border-bottom: 1px dashed var(--borde); }
+#historial li.propio { font-weight: 600; }
+#historial li.pendiente::after { content: ' · ⏳ pendiente'; color: var(--ambar-texto); font-weight: 600; }
+#historial li.vacio { color: var(--suave); border: 0; }
+
+/* --- Pie ----------------------------------------------------------------------------- */
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.7rem;
+  color: var(--suave);
+}
+.pie p { margin: 0; }
+#reiniciar { font-size: 0.7rem; font-weight: 600; background: transparent; color: var(--suave); border-color: var(--borde); padding: 0.3em 0.7em; }
+
+/* --- Teléfonos (playground) ---------------------------------------------------------- */
+
+@media (max-width: 520px) {
+  :root { font-size: 16px; }
+  .cabecera h1 { font-size: 1.8rem; }
+  .producto { grid-template-columns: 1fr auto; }
+  .acciones { grid-column: 1 / -1; }
+  .acciones button { flex: 1; padding: 0.6em; }
+  .pie { flex-direction: column; align-items: flex-start; }
+}
