@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Demo de la charla Local-First y CRDTs (DevFest GDG Caracas 2026): inventario de una bodega con dos cajas que venden sin conexión y convergen al reconectar.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/SantiiRepair/bodega-local-first.git"
